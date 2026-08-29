@@ -71,8 +71,15 @@ function renderIndicator() {
   renderStatus(indicatorBadge, health, getRadio('indicator-style'));
 }
 
-document.querySelector('#theme').addEventListener('change', (event) => {
-  document.body.dataset.theme = event.target.value;
+function setTheme(theme) {
+  document.body.dataset.theme = theme;
+  document.querySelectorAll('[data-theme-option]').forEach((button) => {
+    button.setAttribute('aria-pressed', String(button.dataset.themeOption === theme));
+  });
+}
+
+document.querySelectorAll('[data-theme-option]').forEach((button) => {
+  button.addEventListener('click', () => setTheme(button.dataset.themeOption));
 });
 
 document.querySelectorAll('[data-control="status-health"], input[name="status-style"]').forEach((control) => control.addEventListener('change', renderStatusSet));
