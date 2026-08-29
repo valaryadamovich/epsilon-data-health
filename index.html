@@ -67,7 +67,7 @@
           </div>
           <div class="stage">
             <span class="loading-status" role="status" aria-live="polite">
-              <span class="spinner" aria-hidden="true"></span>
+              <svg class="spinner" aria-hidden="true" viewBox="0 0 20 20" fill="none"><path d="M16.5 10a6.5 6.5 0 1 1-1.9-4.6" stroke="currentColor" stroke-width="2" stroke-linecap="round" /></svg>
               <span>Checking data health…</span>
             </span>
           </div>
@@ -90,17 +90,17 @@
             <button class="reset" type="button" data-reset="indicator">Reset</button>
           </div>
           <div class="stage">
-            <div id="indicator-preview" class="indicator" data-state="collapsed" data-size="small" data-layout="horizontal">
+            <div id="indicator-preview" class="indicator" data-state="collapsed" data-size="small" data-layout="horizontal" data-health="needs-attention">
               <span class="status-badge" data-health="needs-attention" data-style="secondary"></span>
               <button class="indicator__trigger" type="button" aria-expanded="false" aria-controls="indicator-details">
-                <span>Conversion data delayed</span>
-                <span class="chevron" aria-hidden="true"></span>
+                <span id="indicator-reason">Conversion data delayed</span>
+                <svg class="chevron" aria-hidden="true" viewBox="0 0 12 12" fill="none"><path d="m3 4.5 3 3 3-3" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" /></svg>
               </button>
               <div class="indicator__region" id="indicator-details" inert>
                 <div class="indicator__content">
                   <dl class="details">
-                    <div><dt>Freshness</dt><dd>18 min delayed</dd></div>
-                    <div><dt>Completeness</dt><dd>94%</dd></div>
+                    <div><dt id="detail-one-label">Freshness</dt><dd id="detail-one-value">18 min delayed</dd></div>
+                    <div><dt id="detail-two-label">Completeness</dt><dd id="detail-two-value">94%</dd></div>
                   </dl>
                 </div>
               </div>
