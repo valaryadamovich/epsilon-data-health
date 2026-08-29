@@ -111,16 +111,19 @@
           </div>
         </div>
         <aside class="controls" aria-label="Data Health Indicator controls">
+          <label>Health
+            <select data-control="indicator-health">
+              <option value="healthy">Healthy</option>
+              <option value="needs-attention" selected>Needs Attention</option>
+              <option value="critical">Critical</option>
+              <option value="unknown">Unknown</option>
+              <option value="unavailable">Unavailable</option>
+            </select>
+          </label>
           <label>State
             <select data-control="indicator-state">
               <option value="collapsed" selected>Collapsed</option>
               <option value="expanded">Expanded</option>
-            </select>
-          </label>
-          <label>Size
-            <select data-control="indicator-size">
-              <option value="default" selected>Default</option>
-              <option value="small">Small</option>
             </select>
           </label>
           <label>Details layout
@@ -129,13 +132,10 @@
               <option value="vertical">Vertical</option>
             </select>
           </label>
-          <label>Health
-            <select data-control="indicator-health">
-              <option value="healthy">Healthy</option>
-              <option value="needs-attention" selected>Needs Attention</option>
-              <option value="critical">Critical</option>
-              <option value="unknown">Unknown</option>
-              <option value="unavailable">Unavailable</option>
+          <label>Size
+            <select data-control="indicator-size">
+              <option value="default" selected>Default</option>
+              <option value="small">Small</option>
             </select>
           </label>
         </aside>
