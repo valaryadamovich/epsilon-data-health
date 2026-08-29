@@ -1,9 +1,9 @@
 const labelMap = {
-  healthy: { label: 'Healthy', icon: '<path d="m3 8.25 3 3L13 4.5" />' },
-  'needs-attention': { label: 'Needs Attention', icon: '<path d="M8 3.25v5.5M8 12.25h.01" />' },
-  critical: { label: 'Critical', icon: '<path d="m4.25 4.25 7.5 7.5m0-7.5-7.5 7.5" />' },
-  unknown: { label: 'Unknown', icon: '<path d="M5.9 6.1a2.15 2.15 0 1 1 3.5 1.68c-.83.65-1.4 1.1-1.4 2.22M8 12.25h.01" />' },
-  unavailable: { label: 'Unavailable', icon: '<path d="M3.5 8h9" />' },
+  healthy: { label: 'Healthy', width: 10, height: 8, icon: '<path d="m.75 4.1 2.8 2.85L9.25.8" />' },
+  'needs-attention': { label: 'Needs Attention', width: 1.5, height: 12, icon: '<path d="M0 0h1.5v9H0zM0 10.5h1.5V12H0z" fill="currentColor" stroke="none" />' },
+  critical: { label: 'Critical', width: 8, height: 8, icon: '<path d="m.75.75 6.5 6.5m0-6.5-6.5 6.5" />' },
+  unknown: { label: 'Unknown', width: 7, height: 12, icon: '<path d="M1 3.1a2.5 2.5 0 1 1 4.1 1.95C4.15 5.8 3.5 6.45 3.5 8M3.5 11.25h.01" />' },
+  unavailable: { label: 'Unavailable', width: 10, height: 2, icon: '<path d="M0 0h10v2H0z" fill="currentColor" stroke="none" />' },
 };
 
 const healthDetails = {
@@ -19,7 +19,7 @@ function renderStatus(element, health, style) {
   element.dataset.health = health;
   element.dataset.style = style;
   element.setAttribute('aria-label', `Data health status: ${item.label}`);
-  element.innerHTML = `<svg class="status-badge__icon" aria-hidden="true" viewBox="0 0 16 16" fill="none">${item.icon}</svg><span>${item.label}</span>`;
+  element.innerHTML = `<svg class="status-badge__icon" aria-hidden="true" width="${item.width}" height="${item.height}" viewBox="0 0 ${item.width} ${item.height}" fill="none">${item.icon}</svg><span>${item.label}</span>`;
 }
 
 const statusPreview = document.querySelector('#status-preview');
