@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="description" content="Interactive Data Health component exploration for Epsilon CORE UI." />
+    <title>Data Health Component</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <main class="demo">
+      <header class="demo__header">
+        <div>
+          <p class="eyebrow">CORE UI exploration</p>
+          <h1>Data Health</h1>
+          <p class="intro">Select the summary row to reveal the underlying data-health details.</p>
+        </div>
+        <button class="theme-toggle" type="button" aria-pressed="false">Dark theme</button>
+      </header>
+
+      <section class="examples" aria-label="Data Health examples">
+        <article class="example">
+          <h2>Campaign card</h2>
+          <div class="data-health" data-data-health>
+            <div class="status-badge" aria-label="Data health status: Needs Attention">
+              <span class="status-badge__icon" aria-hidden="true">!</span>
+              <span>Needs Attention</span>
+            </div>
+            <button class="data-health__trigger" type="button" aria-expanded="false">
+              <span>Conversion data delayed</span>
+              <span class="chevron" aria-hidden="true"></span>
+            </button>
+            <div class="data-health__region" inert>
+              <div class="data-health__content">
+                <dl class="details">
+                  <div><dt>Freshness</dt><dd>18 min delayed</dd></div>
+                  <div><dt>Completeness</dt><dd>94%</dd></div>
+                </dl>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <article class="example">
+          <h2>Dashboard summary</h2>
+          <div class="data-health data-health--dashboard" data-data-health>
+            <div class="status-badge" aria-label="Data health status: Needs Attention">
+              <span class="status-badge__icon" aria-hidden="true">!</span>
+              <span>Needs Attention</span>
+            </div>
+            <button class="data-health__trigger" type="button" aria-expanded="false">
+              <span>2 campaigns need attention</span>
+              <span class="chevron" aria-hidden="true"></span>
+            </button>
+            <div class="data-health__region" inert>
+              <div class="data-health__content">
+                <div class="campaign-list">
+                  <div>
+                    <strong>Birthday Discount</strong>
+                    <span>Conversions delayed by 18 min</span>
+                  </div>
+                  <div>
+                    <strong>Summer Deals</strong>
+                    <span>Audience data 94% complete</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </article>
+      </section>
+    </main>
+    <script src="script.js"></script>
+  </body>
+</html>
