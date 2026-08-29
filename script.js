@@ -36,7 +36,7 @@ const detailTwoValue = document.querySelector('#detail-two-value');
 
 const defaults = {
   status: { health: 'needs-attention', style: 'secondary' },
-  indicator: { state: 'collapsed', size: 'small', layout: 'horizontal', health: 'needs-attention', style: 'secondary' },
+  indicator: { state: 'collapsed', size: 'default', layout: 'horizontal', health: 'needs-attention', style: 'secondary' },
 };
 
 function getRadio(name) { return document.querySelector(`input[name="${name}"]:checked`).value; }
@@ -50,6 +50,7 @@ function renderIndicator() {
   const isHealthy = health === 'healthy';
   if (isHealthy) indicatorState.value = 'collapsed';
   const state = indicatorState.value;
+  const badgeStyle = !isHealthy && state === 'expanded' ? 'primary' : 'secondary';
   const details = healthDetails[health];
   indicator.dataset.state = state;
   indicator.dataset.health = health;
@@ -61,6 +62,9 @@ function renderIndicator() {
   indicatorTrigger.hidden = isHealthy;
   indicatorRegion.hidden = isHealthy;
   indicatorRegion.inert = isHealthy || state !== 'expanded';
+  document.querySelectorAll('input[name="indicator-style"]').forEach((input) => {
+    input.checked = input.value === badgeStyle;
+  });
   indicatorReason.textContent = details.reason;
   if (!isHealthy) {
     detailOneLabel.textContent = details.details[0][0];
@@ -68,7 +72,7 @@ function renderIndicator() {
     detailTwoLabel.textContent = details.details[1][0];
     detailTwoValue.textContent = details.details[1][1];
   }
-  renderStatus(indicatorBadge, health, getRadio('indicator-style'));
+  renderStatus(indicatorBadge, health, badgeStyle);
 }
 
 function setTheme(theme) {
