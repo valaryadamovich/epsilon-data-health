@@ -3,36 +3,146 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <meta name="description" content="Interactive Data Health component exploration for Epsilon CORE UI." />
-    <title>Data Health Indicator</title>
+    <meta name="description" content="Interactive Data Health component playground for Epsilon CORE UI." />
+    <title>Data Health · CORE UI Playground</title>
     <link rel="stylesheet" href="styles.css" />
   </head>
-  <body>
-    <main class="demo">
-      <button class="theme-toggle" type="button" aria-pressed="false">Dark theme</button>
+  <body data-theme="light">
+    <header class="site-header">
+      <a class="wordmark" href="#top" aria-label="CORE UI playground">CORE <span>UI</span></a>
+      <div class="theme-control">
+        <label for="theme">Theme</label>
+        <select id="theme">
+          <option value="light">Light theme</option>
+          <option value="dark">Dark theme</option>
+        </select>
+      </div>
+    </header>
 
-      <div class="data-health" data-data-health>
-        <div class="status-badge" aria-label="Data health status: Needs Attention">
-          <span class="status-badge__icon" aria-hidden="true">!</span>
-          <span>Needs Attention</span>
-        </div>
+    <main id="top" class="page">
+      <div class="intro">
+        <p class="eyebrow">Component playground</p>
+        <h1>Data Health</h1>
+        <p>Interactive implementations of the three Figma component sets.</p>
+      </div>
 
-        <button class="data-health__trigger" type="button" aria-expanded="false" aria-controls="health-details">
-          <span>Conversion data delayed</span>
-          <span class="chevron" aria-hidden="true"></span>
-        </button>
-
-        <div class="data-health__region" id="health-details" inert>
-          <div class="data-health__content">
-            <dl class="details">
-              <div><dt>Freshness</dt><dd>18 min delayed</dd></div>
-              <div><dt>Completeness</dt><dd>94%</dd></div>
-            </dl>
+      <section class="playground" aria-labelledby="status-title">
+        <div class="playground__main">
+          <div class="section-heading">
+            <div>
+              <p class="eyebrow">Component set 01</p>
+              <h2 id="status-title">Resolved health states</h2>
+            </div>
+            <button class="reset" type="button" data-reset="status">Reset</button>
+          </div>
+          <div class="stage">
+            <span id="status-preview" class="status-badge" data-health="needs-attention" data-style="secondary" role="status"></span>
           </div>
         </div>
-      </div>
-    </main>
+        <aside class="controls" aria-label="Resolved health state controls">
+          <label>Health
+            <select data-control="status-health">
+              <option value="healthy">Healthy</option>
+              <option value="needs-attention" selected>Needs Attention</option>
+              <option value="critical">Critical</option>
+              <option value="unknown">Unknown</option>
+              <option value="unavailable">Unavailable</option>
+            </select>
+          </label>
+          <fieldset>
+            <legend>Style</legend>
+            <label class="choice"><input type="radio" name="status-style" value="primary" /> Primary <span>(has border)</span></label>
+            <label class="choice"><input type="radio" name="status-style" value="secondary" checked /> Secondary <span>(no border)</span></label>
+          </fieldset>
+        </aside>
+      </section>
 
+      <section class="playground" aria-labelledby="transient-title">
+        <div class="playground__main">
+          <div class="section-heading">
+            <div>
+              <p class="eyebrow">Component set 02</p>
+              <h2 id="transient-title">Transient state</h2>
+            </div>
+          </div>
+          <div class="stage">
+            <span class="loading-status" role="status" aria-live="polite">
+              <span class="spinner" aria-hidden="true"></span>
+              <span>Checking data health…</span>
+            </span>
+          </div>
+        </div>
+        <aside class="controls" aria-label="Transient state details">
+          <p class="control-label">State</p>
+          <div class="static-control">Loading</div>
+          <p class="control-note">This is transient; it is not a resolved health state.</p>
+        </aside>
+      </section>
+
+      <section class="playground" aria-labelledby="indicator-title">
+        <div class="playground__main">
+          <div class="section-heading">
+            <div>
+              <p class="eyebrow">Component set 03</p>
+              <h2 id="indicator-title">Data Health Indicator</h2>
+              <p class="subtitle">Collapsed and expanded presentations for card and dashboard contexts.</p>
+            </div>
+            <button class="reset" type="button" data-reset="indicator">Reset</button>
+          </div>
+          <div class="stage">
+            <div id="indicator-preview" class="indicator" data-state="collapsed" data-size="small" data-layout="horizontal">
+              <span class="status-badge" data-health="needs-attention" data-style="secondary"></span>
+              <button class="indicator__trigger" type="button" aria-expanded="false" aria-controls="indicator-details">
+                <span>Conversion data delayed</span>
+                <span class="chevron" aria-hidden="true"></span>
+              </button>
+              <div class="indicator__region" id="indicator-details" inert>
+                <div class="indicator__content">
+                  <dl class="details">
+                    <div><dt>Freshness</dt><dd>18 min delayed</dd></div>
+                    <div><dt>Completeness</dt><dd>94%</dd></div>
+                  </dl>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <aside class="controls" aria-label="Data Health Indicator controls">
+          <label>State
+            <select data-control="indicator-state">
+              <option value="collapsed" selected>Collapsed</option>
+              <option value="expanded">Expanded</option>
+            </select>
+          </label>
+          <label>Size
+            <select data-control="indicator-size">
+              <option value="default">Default</option>
+              <option value="small" selected>Small</option>
+            </select>
+          </label>
+          <label>Details layout
+            <select data-control="indicator-layout">
+              <option value="horizontal" selected>Horizontal</option>
+              <option value="vertical">Vertical</option>
+            </select>
+          </label>
+          <label>Health
+            <select data-control="indicator-health">
+              <option value="healthy">Healthy</option>
+              <option value="needs-attention" selected>Needs Attention</option>
+              <option value="critical">Critical</option>
+              <option value="unknown">Unknown</option>
+              <option value="unavailable">Unavailable</option>
+            </select>
+          </label>
+          <fieldset>
+            <legend>Style</legend>
+            <label class="choice"><input type="radio" name="indicator-style" value="primary" /> Primary <span>(has border)</span></label>
+            <label class="choice"><input type="radio" name="indicator-style" value="secondary" checked /> Secondary <span>(no border)</span></label>
+          </fieldset>
+        </aside>
+      </section>
+    </main>
     <script src="script.js"></script>
   </body>
 </html>
